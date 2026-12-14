@@ -1,16 +1,30 @@
-## Hi there 👋
+<a href="https://nuxtek.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img src="./assets/banner-light.svg" width="1120" height="292" alt="Jason Quesada · NuxTek · Applied AI &amp; Backend · Costa Rica">
+  </picture>
+</a>
 
-<!--
-**jasonqg26/jasonqg26** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**IA aplicada y backend.** Desarrollo herramientas para buscar, procesar y organizar documentos. [NuxTek](https://nuxtek.com) es mi portafolio y la marca bajo la que publico mis proyectos.
 
-Here are some ideas to get you started:
+**Applied AI and backend.** I build tools for searching, processing, and organizing documents. [NuxTek](https://nuxtek.com) is my portfolio and the brand under which I publish my projects.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Proyectos destacados / Selected projects
+
+### [Kanux](https://github.com/jasonqg26/Kanux)
+
+Tableros Kanban y tablas para Obsidian. Cada tarjeta sigue siendo una nota Markdown de tu bóveda.  
+Kanban and table views for Obsidian. Every card remains a Markdown note in your vault.
+
+[Catálogo de Obsidian / Obsidian catalog](https://community.obsidian.md/plugins/kanux) · [Versiones / Releases](https://github.com/jasonqg26/Kanux/releases)
+
+### [Nux Exporter](https://github.com/jasonqg26/Nux-Exporter)
+
+Exporta notas de Obsidian a un archivo Markdown estructurado para herramientas de IA.  
+Exports Obsidian notes into a structured Markdown file for AI tools.
+
+### [NuxPrism Midnight](https://github.com/jasonqg26/NuxPrism-Midnight)
+
+Tema publicado en el catálogo de la comunidad de Obsidian.  
+A theme published in the Obsidian community catalog.
