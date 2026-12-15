@@ -24,22 +24,22 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg?v=85ebd75">
-  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg?v=7e9d67e">
-  <img src="./profile/cards/stats-light.svg?v=7e9d67e" width="49%" alt="GitHub stats for jasonqg26">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg?v=a057e08">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg?v=15cd930">
+  <img src="./profile/cards/stats-light.svg?v=15cd930" width="49%" alt="GitHub stats for jasonqg26">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg?v=fe90ace">
-  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg?v=df490bf">
-  <img src="./profile/cards/languages-light.svg?v=df490bf" width="49%" alt="Language breakdown for jasonqg26">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg?v=913c8b6">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg?v=0b92d0a">
+  <img src="./profile/cards/languages-light.svg?v=0b92d0a" width="49%" alt="Language breakdown for jasonqg26">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg?v=cf4efee">
-  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg?v=37c450b">
-  <img src="./profile/cards/streak-light.svg?v=37c450b" width="100%" alt="Contribution streak calendar for jasonqg26">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg?v=3b27691">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg?v=11b160b">
+  <img src="./profile/cards/streak-light.svg?v=11b160b" width="100%" alt="Contribution streak calendar for jasonqg26">
 </picture>
 </p>
 
