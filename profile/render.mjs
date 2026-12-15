@@ -293,12 +293,14 @@ function renderStackCard(config, palette) {
     const delay = (idx * 0.1).toFixed(2);
 
     return `
-    <g class="stack-tile" transform="translate(${x}, ${y})" style="--d:${delay}s">
-      <rect x="0" y="0" width="${tileW}" height="${tileH}" rx="10" fill="${palette.squares[0]}" stroke="${palette.border}" stroke-width="1" />
-      <g transform="translate(${tileW / 2 - 14}, 18) scale(1.1667)">
-        <path d="${esc(iconPath)}" fill="${palette.squares[3]}" />
+    <g transform="translate(${x}, ${y})">
+      <g class="stack-tile" style="--d:${delay}s">
+        <rect x="0" y="0" width="${tileW}" height="${tileH}" rx="10" fill="${palette.squares[0]}" stroke="${palette.border}" stroke-width="1" />
+        <g transform="translate(${tileW / 2 - 14}, 18) scale(1.1667)">
+          <path d="${esc(iconPath)}" fill="${palette.squares[3]}" />
+        </g>
+        <text class="txt-main tile-lbl" x="${tileW / 2}" y="78" text-anchor="middle">${esc(tool.name)}</text>
       </g>
-      <text class="txt-main tile-lbl" x="${tileW / 2}" y="78" text-anchor="middle">${esc(tool.name)}</text>
     </g>`;
   });
 

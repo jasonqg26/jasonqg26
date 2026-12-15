@@ -17,20 +17,20 @@
       font-family: 'JetBrains Mono', monospace;
     }
     .card-bg {
-      fill: #140A0B;
-      stroke: #2E1A1C;
+      fill: #080A0E;
+      stroke: #30394E;
       stroke-width: 1.5;
     }
-    .txt-main { fill: #FBF3EC; }
-    .txt-sec { fill: #A98F8B; }
-    .txt-accent { fill: #E1141A; }
+    .txt-main { fill: #F8F8F8; }
+    .txt-sec { fill: #B7C1D4; }
+    .txt-accent { fill: #06B6D4; }
     .sample-pill {
-      fill: #24100F;
-      stroke: #2E1A1C;
+      fill: #101722;
+      stroke: #30394E;
       stroke-width: 1;
     }
     .sample-txt {
-      fill: #A98F8B;
+      fill: #B7C1D4;
       font-size: 11px;
       font-weight: 400;
     }
@@ -56,7 +56,7 @@
   </style>
   <rect class="card-bg" x="1" y="1" width="628" height="218" rx="14" />
   
-    <rect class="p-dot" x="532" y="30" width="12" height="12" rx="2.5" fill="#5A0D12" style="--d:0.00s" /><rect class="p-dot" x="549" y="30" width="12" height="12" rx="2.5" fill="#9A1218" style="--d:0.10s" /><rect class="p-dot" x="566" y="30" width="12" height="12" rx="2.5" fill="#E1141A" style="--d:0.20s" /><rect class="p-dot" x="583" y="30" width="12" height="12" rx="2.5" fill="#FF5A5E" style="--d:0.30s" />
+    <rect class="p-dot" x="532" y="30" width="12" height="12" rx="2.5" fill="#0D3B4C" style="--d:0.00s" /><rect class="p-dot" x="549" y="30" width="12" height="12" rx="2.5" fill="#0E7490" style="--d:0.10s" /><rect class="p-dot" x="566" y="30" width="12" height="12" rx="2.5" fill="#06B6D4" style="--d:0.20s" /><rect class="p-dot" x="583" y="30" width="12" height="12" rx="2.5" fill="#22D3EE" style="--d:0.30s" />
     <text class="txt-main proj-name" x="32" y="48">Kanux</text>
     <text class="txt-sec proj-desc" x="32" y="88">Kanban and table views for Obsidian backed by</text>
 <text class="txt-sec proj-desc" x="32" y="112">Markdown notes.</text>
@@ -64,17 +64,17 @@
     <text class="txt-main lang-txt" x="52" y="175">JavaScript</text>
     
       <g transform="translate(190, 158)">
-        <rect x="0" y="0" width="92" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+        <rect x="0" y="0" width="92" height="26" rx="6" fill="#101722" stroke="#30394E" stroke-width="1" />
         <text class="txt-sec tag-txt" x="46" y="17" text-anchor="middle">obsidian</text>
       </g>
 
       <g transform="translate(292, 158)">
-        <rect x="0" y="0" width="74" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+        <rect x="0" y="0" width="74" height="26" rx="6" fill="#101722" stroke="#30394E" stroke-width="1" />
         <text class="txt-sec tag-txt" x="37" y="17" text-anchor="middle">kanban</text>
       </g>
 
       <g transform="translate(376, 158)">
-        <rect x="0" y="0" width="74" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+        <rect x="0" y="0" width="74" height="26" rx="6" fill="#101722" stroke="#30394E" stroke-width="1" />
         <text class="txt-sec tag-txt" x="37" y="17" text-anchor="middle">plugin</text>
       </g>
   

@@ -17,25 +17,25 @@
       font-family: 'JetBrains Mono', monospace;
     }
     .card-bg {
-      fill: #FBF3EC;
-      stroke: #EAD3CC;
+      fill: #F3F6FA;
+      stroke: #BAC5D8;
       stroke-width: 1.5;
     }
-    .txt-main { fill: #1E0B0C; }
-    .txt-sec { fill: #7A5E5A; }
-    .txt-accent { fill: #E1141A; }
+    .txt-main { fill: #141924; }
+    .txt-sec { fill: #42516C; }
+    .txt-accent { fill: #0891B2; }
     .sample-pill {
-      fill: #F1E2DD;
-      stroke: #EAD3CC;
+      fill: #E2E8F0;
+      stroke: #BAC5D8;
       stroke-width: 1;
     }
     .sample-txt {
-      fill: #7A5E5A;
+      fill: #42516C;
       font-size: 11px;
       font-weight: 400;
     }
     
-    .sec-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #7A5E5A; }
+    .sec-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #42516C; }
     .stat-val { font-size: 16px; font-weight: 700; }
     .stat-lbl { font-size: 12px; font-weight: 400; }
     @keyframes dropBlock {
@@ -70,54 +70,54 @@
   </g>
     
     <g>
-      <rect class="drop-sq" x="60" y="285" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.00s" />
-<rect class="drop-sq" x="60" y="266" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.08s" />
-<rect class="drop-sq" x="60" y="247" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.16s" />
-<rect class="drop-sq" x="60" y="228" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.24s" />
-<rect class="drop-sq" x="60" y="209" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.32s" />
-<rect class="drop-sq" x="60" y="190" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.40s" />
-<rect class="drop-sq" x="60" y="171" width="36" height="16" rx="3" fill="#E1141A" style="--d:0.48s" />
-<rect class="drop-sq" x="60" y="152" width="36" height="16" rx="3" fill="#E1141A" style="--d:0.56s" />
-<rect class="drop-sq" x="60" y="133" width="36" height="16" rx="3" fill="#E1141A" style="--d:0.64s" />
-<rect class="drop-sq" x="60" y="114" width="36" height="16" rx="3" fill="#9A0B10" style="--d:0.72s" />
+      <rect class="drop-sq" x="60" y="285" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.00s" />
+<rect class="drop-sq" x="60" y="266" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.08s" />
+<rect class="drop-sq" x="60" y="247" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.16s" />
+<rect class="drop-sq" x="60" y="228" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.24s" />
+<rect class="drop-sq" x="60" y="209" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.32s" />
+<rect class="drop-sq" x="60" y="190" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.40s" />
+<rect class="drop-sq" x="60" y="171" width="36" height="16" rx="3" fill="#0891B2" style="--d:0.48s" />
+<rect class="drop-sq" x="60" y="152" width="36" height="16" rx="3" fill="#0891B2" style="--d:0.56s" />
+<rect class="drop-sq" x="60" y="133" width="36" height="16" rx="3" fill="#0891B2" style="--d:0.64s" />
+<rect class="drop-sq" x="60" y="114" width="36" height="16" rx="3" fill="#0E7490" style="--d:0.72s" />
       <text class="txt-main stat-val" x="78" y="102" text-anchor="middle" style="--d:0.80s">412</text>
       <text class="txt-sec stat-lbl" x="78" y="330" text-anchor="middle">Commits</text>
     </g>
 
     <g>
-      <rect class="drop-sq" x="168" y="285" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.18s" />
-<rect class="drop-sq" x="168" y="266" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.26s" />
-<rect class="drop-sq" x="168" y="247" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.34s" />
-<rect class="drop-sq" x="168" y="228" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.42s" />
-<rect class="drop-sq" x="168" y="209" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.50s" />
-<rect class="drop-sq" x="168" y="190" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.58s" />
+      <rect class="drop-sq" x="168" y="285" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.18s" />
+<rect class="drop-sq" x="168" y="266" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.26s" />
+<rect class="drop-sq" x="168" y="247" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.34s" />
+<rect class="drop-sq" x="168" y="228" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.42s" />
+<rect class="drop-sq" x="168" y="209" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.50s" />
+<rect class="drop-sq" x="168" y="190" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.58s" />
       <text class="txt-main stat-val" x="186" y="178" text-anchor="middle" style="--d:0.66s">28</text>
       <text class="txt-sec stat-lbl" x="186" y="330" text-anchor="middle">PRs</text>
     </g>
 
     <g>
-      <rect class="drop-sq" x="276" y="285" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.36s" />
-<rect class="drop-sq" x="276" y="266" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.44s" />
-<rect class="drop-sq" x="276" y="247" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.52s" />
-<rect class="drop-sq" x="276" y="228" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.60s" />
-<rect class="drop-sq" x="276" y="209" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.68s" />
+      <rect class="drop-sq" x="276" y="285" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.36s" />
+<rect class="drop-sq" x="276" y="266" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.44s" />
+<rect class="drop-sq" x="276" y="247" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.52s" />
+<rect class="drop-sq" x="276" y="228" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.60s" />
+<rect class="drop-sq" x="276" y="209" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.68s" />
       <text class="txt-main stat-val" x="294" y="197" text-anchor="middle" style="--d:0.76s">19</text>
       <text class="txt-sec stat-lbl" x="294" y="330" text-anchor="middle">Issues</text>
     </g>
 
     <g>
-      <rect class="drop-sq" x="384" y="285" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.54s" />
-<rect class="drop-sq" x="384" y="266" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.62s" />
-<rect class="drop-sq" x="384" y="247" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.70s" />
-<rect class="drop-sq" x="384" y="228" width="36" height="16" rx="3" fill="#F08A80" style="--d:0.78s" />
+      <rect class="drop-sq" x="384" y="285" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.54s" />
+<rect class="drop-sq" x="384" y="266" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.62s" />
+<rect class="drop-sq" x="384" y="247" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.70s" />
+<rect class="drop-sq" x="384" y="228" width="36" height="16" rx="3" fill="#22D3EE" style="--d:0.78s" />
       <text class="txt-main stat-val" x="402" y="216" text-anchor="middle" style="--d:0.86s">14</text>
       <text class="txt-sec stat-lbl" x="402" y="330" text-anchor="middle">Stars</text>
     </g>
 
     <g>
-      <rect class="drop-sq" x="492" y="285" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.72s" />
-<rect class="drop-sq" x="492" y="266" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.80s" />
-<rect class="drop-sq" x="492" y="247" width="36" height="16" rx="3" fill="#F7C6BF" style="--d:0.88s" />
+      <rect class="drop-sq" x="492" y="285" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.72s" />
+<rect class="drop-sq" x="492" y="266" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.80s" />
+<rect class="drop-sq" x="492" y="247" width="36" height="16" rx="3" fill="#A5F3FC" style="--d:0.88s" />
       <text class="txt-main stat-val" x="510" y="235" text-anchor="middle" style="--d:0.96s">7</text>
       <text class="txt-sec stat-lbl" x="510" y="330" text-anchor="middle">Repos</text>
     </g>

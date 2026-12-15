@@ -5,9 +5,9 @@ export async function buildPortraitGrid(avatarPath, size = 40) {
   const meta = await image.metadata();
   const w = meta.width || size;
   const h = meta.height || size;
-  const cropSide = Math.min(w, h);
+  const cropSide = Math.max(size, Math.floor(Math.min(w, h) * 0.6));
   const left = Math.max(0, Math.floor((w - cropSide) / 2));
-  const top = Math.max(0, Math.floor((h - cropSide) * 0.25));
+  const top = Math.max(0, Math.min(h - cropSide, Math.floor(h * 0.01)));
 
   const { data } = await image
     .extract({ left, top, width: cropSide, height: cropSide })
@@ -16,7 +16,7 @@ export async function buildPortraitGrid(avatarPath, size = 40) {
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  // Sample border pixels to detect plain background tone
+  // Sample top-row & side-border pixels to detect background tone
   const borderSamples = [];
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
@@ -26,27 +26,45 @@ export async function buildPortraitGrid(avatarPath, size = 40) {
     }
   }
   borderSamples.sort((a, b) => a - b);
-  const bgTone = borderSamples[Math.floor(borderSamples.length / 2)] ?? 245;
+  const bgTone = borderSamples[Math.floor(borderSamples.length / 2)] ?? 0;
 
-  // Determine foreground pixels (different enough from border or within central face oval)
-  const fgValues = [];
+  // 4-edge BFS flood-fill to remove connected background cleanly
   const isBg = new Uint8Array(size * size);
-  const cx = (size - 1) / 2;
-  const cy = (size - 1) / 2;
+  const queue = [];
+  const tryEnqueue = (x, y) => {
+    if (x < 0 || x >= size || y < 0 || y >= size) return;
+    const idx = y * size + x;
+    if (isBg[idx]) return;
+    if (Math.abs(data[idx] - bgTone) < 16) {
+      isBg[idx] = 1;
+      queue.push(idx);
+    }
+  };
 
+  for (let x = 0; x < size; x += 1) {
+    tryEnqueue(x, 0);
+    tryEnqueue(x, size - 1);
+  }
   for (let y = 0; y < size; y += 1) {
-    for (let x = 0; x < size; x += 1) {
-      const idx = y * size + x;
-      const val = data[idx];
-      const dx = (x - cx) / (size * 0.48);
-      const dy = (y - cy) / (size * 0.52);
-      const dist = dx * dx + dy * dy;
+    tryEnqueue(0, y);
+    tryEnqueue(size - 1, y);
+  }
 
-      if (Math.abs(val - bgTone) < 14 && dist > 0.55) {
-        isBg[idx] = 1;
-      } else {
-        fgValues.push(val);
-      }
+  let head = 0;
+  while (head < queue.length) {
+    const idx = queue[head++];
+    const x = idx % size;
+    const y = (idx - x) / size;
+    tryEnqueue(x + 1, y);
+    tryEnqueue(x - 1, y);
+    tryEnqueue(x, y + 1);
+    tryEnqueue(x, y - 1);
+  }
+
+  const fgValues = [];
+  for (let i = 0; i < size * size; i += 1) {
+    if (!isBg[i]) {
+      fgValues.push(data[i]);
     }
   }
 
@@ -64,9 +82,7 @@ export async function buildPortraitGrid(avatarPath, size = 40) {
         row.push(0);
         continue;
       }
-      // Normalize 0 (darkest) -> 1 (brightest)
       const norm = Math.max(0, Math.min(1, (data[idx] - low) / span));
-      // Darkness 1..7 (darkest = 7, brightest = 1)
       const level = Math.max(1, Math.min(7, Math.round((1 - norm) * 6) + 1));
       row.push(level);
     }

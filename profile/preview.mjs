@@ -98,8 +98,8 @@ function buildHtml(config) {
       cursor: pointer;
     }
     button.active {
-      background: #E1141A;
-      border-color: #E1141A;
+      background: #0891B2;
+      border-color: #0891B2;
       color: #fff;
     }
     .stage {

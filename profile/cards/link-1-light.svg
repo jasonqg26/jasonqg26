@@ -17,20 +17,20 @@
       font-family: 'JetBrains Mono', monospace;
     }
     .card-bg {
-      fill: #FBF3EC;
-      stroke: #EAD3CC;
+      fill: #F3F6FA;
+      stroke: #BAC5D8;
       stroke-width: 1.5;
     }
-    .txt-main { fill: #1E0B0C; }
-    .txt-sec { fill: #7A5E5A; }
-    .txt-accent { fill: #E1141A; }
+    .txt-main { fill: #141924; }
+    .txt-sec { fill: #42516C; }
+    .txt-accent { fill: #0891B2; }
     .sample-pill {
-      fill: #F1E2DD;
-      stroke: #EAD3CC;
+      fill: #E2E8F0;
+      stroke: #BAC5D8;
       stroke-width: 1;
     }
     .sample-txt {
-      fill: #7A5E5A;
+      fill: #42516C;
       font-size: 11px;
       font-weight: 400;
     }
@@ -55,9 +55,9 @@
   <rect class="card-bg" x="1" y="1" width="298" height="90" rx="14" />
   
     <g class="lnk-badge">
-      <rect x="18" y="20" width="52" height="52" rx="10" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1" />
+      <rect x="18" y="20" width="52" height="52" rx="10" fill="#E2E8F0" stroke="#BAC5D8" stroke-width="1" />
       <g transform="translate(32, 34)">
-        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 9h-3.17a15.3 15.3 0 0 0-1.18-5.02A8.03 8.03 0 0 1 18.93 11zM12 4.04c.83 1.2 1.48 2.97 1.76 4.96h-3.52c.28-1.99.93-3.76 1.76-4.96zM4.26 14a8.1 8.1 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h3.17c.31 1.8.78 3.4 1.38 4.62A8.03 8.03 0 0 1 5.07 16zm3.17-8H5.07a8.03 8.03 0 0 1 4.55-4.62A15.3 15.3 0 0 0 8.24 8zM12 19.96c-.83-1.2-1.48-2.97-1.76-4.96h3.52c-.28 1.99-.93 3.76-1.76 4.96zM14.34 14H9.66a14.5 14.5 0 0 1 0-4h4.68a14.5 14.5 0 0 1 0 4zm.04 6.62c.6-1.22 1.07-2.82 1.38-4.62h3.17a8.03 8.03 0 0 1-4.55 4.62zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.1 8.1 0 0 1 0 4h-3.38z" fill="#E1141A" />
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 9h-3.17a15.3 15.3 0 0 0-1.18-5.02A8.03 8.03 0 0 1 18.93 11zM12 4.04c.83 1.2 1.48 2.97 1.76 4.96h-3.52c.28-1.99.93-3.76 1.76-4.96zM4.26 14a8.1 8.1 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h3.17c.31 1.8.78 3.4 1.38 4.62A8.03 8.03 0 0 1 5.07 16zm3.17-8H5.07a8.03 8.03 0 0 1 4.55-4.62A15.3 15.3 0 0 0 8.24 8zM12 19.96c-.83-1.2-1.48-2.97-1.76-4.96h3.52c-.28 1.99-.93 3.76-1.76 4.96zM14.34 14H9.66a14.5 14.5 0 0 1 0-4h4.68a14.5 14.5 0 0 1 0 4zm.04 6.62c.6-1.22 1.07-2.82 1.38-4.62h3.17a8.03 8.03 0 0 1-4.55 4.62zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.1 8.1 0 0 1 0 4h-3.38z" fill="#0891B2" />
       </g>
     </g>
     <text class="txt-main lnk-lbl" x="86" y="42">NuxTek</text>

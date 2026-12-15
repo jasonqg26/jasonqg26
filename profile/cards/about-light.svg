@@ -17,31 +17,31 @@
       font-family: 'JetBrains Mono', monospace;
     }
     .card-bg {
-      fill: #FBF3EC;
-      stroke: #EAD3CC;
+      fill: #F3F6FA;
+      stroke: #BAC5D8;
       stroke-width: 1.5;
     }
-    .txt-main { fill: #1E0B0C; }
-    .txt-sec { fill: #7A5E5A; }
-    .txt-accent { fill: #E1141A; }
+    .txt-main { fill: #141924; }
+    .txt-sec { fill: #42516C; }
+    .txt-accent { fill: #0891B2; }
     .sample-pill {
-      fill: #F1E2DD;
-      stroke: #EAD3CC;
+      fill: #E2E8F0;
+      stroke: #BAC5D8;
       stroke-width: 1;
     }
     .sample-txt {
-      fill: #7A5E5A;
+      fill: #42516C;
       font-size: 11px;
       font-weight: 400;
     }
     
-    .cmd-txt { font-size: 14px; font-weight: 700; fill: #7A5E5A; }
-    .hash-txt { font-size: 15px; font-weight: 700; fill: #E1141A; }
-    .head-txt { font-size: 14px; font-weight: 700; fill: #9A0B10; }
+    .cmd-txt { font-size: 14px; font-weight: 700; fill: #42516C; }
+    .hash-txt { font-size: 15px; font-weight: 700; fill: #0891B2; }
+    .head-txt { font-size: 14px; font-weight: 700; fill: #0E7490; }
     .msg-txt { font-size: 15px; font-weight: 400; }
     .date-txt { font-size: 14px; font-weight: 400; }
     .branch-line {
-      stroke: #F08A80;
+      stroke: #22D3EE;
       stroke-width: 2.5;
       stroke-linecap: round;
       stroke-dasharray: 150;
@@ -75,7 +75,7 @@
     <line class="branch-line" x1="56" y1="86" x2="56" y2="223" />
     
     <g class="commit-row" style="--d:0.30s">
-      <circle cx="56" cy="91" r="6" fill="#E1141A" stroke="#FBF3EC" stroke-width="2" />
+      <circle cx="56" cy="91" r="6" fill="#0891B2" stroke="#F3F6FA" stroke-width="2" />
       <text class="hash-txt" x="78" y="96">819dbdb</text>
       <text class="head-txt" x="150" y="96"> (HEAD -&gt; main)</text>
       <text class="txt-main msg-txt" x="286" y="96">Building applied AI tools for searching &amp; organizing docs</text>
@@ -83,7 +83,7 @@
     </g>
 
     <g class="commit-row" style="--d:0.65s">
-      <circle cx="56" cy="135" r="6" fill="#F08A80" stroke="#FBF3EC" stroke-width="2" />
+      <circle cx="56" cy="135" r="6" fill="#22D3EE" stroke="#F3F6FA" stroke-width="2" />
       <text class="hash-txt" x="78" y="140">6dcefa6</text>
       
       <text class="txt-main msg-txt" x="162" y="140">Exploring LLM workflows, embeddings &amp; Obsidian plugins</text>
@@ -91,7 +91,7 @@
     </g>
 
     <g class="commit-row" style="--d:1.00s">
-      <circle cx="56" cy="179" r="6" fill="#F08A80" stroke="#FBF3EC" stroke-width="2" />
+      <circle cx="56" cy="179" r="6" fill="#22D3EE" stroke="#F3F6FA" stroke-width="2" />
       <text class="hash-txt" x="78" y="184">4620fbc</text>
       
       <text class="txt-main msg-txt" x="162" y="184">Shipped Kanux &amp; NuxPrism Midnight to Obsidian catalog</text>
@@ -99,7 +99,7 @@
     </g>
 
     <g class="commit-row" style="--d:1.35s">
-      <circle cx="56" cy="223" r="6" fill="#F08A80" stroke="#FBF3EC" stroke-width="2" />
+      <circle cx="56" cy="223" r="6" fill="#22D3EE" stroke="#F3F6FA" stroke-width="2" />
       <text class="hash-txt" x="78" y="228">d1ee336</text>
       
       <text class="txt-main msg-txt" x="162" y="228">Started Informatics at UCR &amp; launched NuxTek</text>

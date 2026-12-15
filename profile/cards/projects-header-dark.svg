@@ -17,25 +17,25 @@
       font-family: 'JetBrains Mono', monospace;
     }
     .card-bg {
-      fill: #140A0B;
-      stroke: #2E1A1C;
+      fill: #080A0E;
+      stroke: #30394E;
       stroke-width: 1.5;
     }
-    .txt-main { fill: #FBF3EC; }
-    .txt-sec { fill: #A98F8B; }
-    .txt-accent { fill: #E1141A; }
+    .txt-main { fill: #F8F8F8; }
+    .txt-sec { fill: #B7C1D4; }
+    .txt-accent { fill: #06B6D4; }
     .sample-pill {
-      fill: #24100F;
-      stroke: #2E1A1C;
+      fill: #101722;
+      stroke: #30394E;
       stroke-width: 1;
     }
     .sample-txt {
-      fill: #A98F8B;
+      fill: #B7C1D4;
       font-size: 11px;
       font-weight: 400;
     }
     
-    .sec-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #A98F8B; }
+    .sec-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #B7C1D4; }
     @keyframes phPop {
       0% { opacity: 0; transform: scale(0.4); }
       14%, 88% { opacity: 1; transform: scale(1); }
@@ -54,6 +54,6 @@
   <rect class="card-bg" x="1" y="1" width="1278" height="74" rx="14" />
   
     <text class="sec-title" x="40" y="44">PROJECTS // FEATURED REPOSITORIES</text>
-    <rect class="ph-sq" x="1090" y="31" width="14" height="14" rx="3" fill="#5A0D12" style="--d:0.00s" /><rect class="ph-sq" x="1109" y="31" width="14" height="14" rx="3" fill="#5A0D12" style="--d:0.10s" /><rect class="ph-sq" x="1128" y="31" width="14" height="14" rx="3" fill="#9A1218" style="--d:0.20s" /><rect class="ph-sq" x="1147" y="31" width="14" height="14" rx="3" fill="#9A1218" style="--d:0.30s" /><rect class="ph-sq" x="1166" y="31" width="14" height="14" rx="3" fill="#E1141A" style="--d:0.40s" /><rect class="ph-sq" x="1185" y="31" width="14" height="14" rx="3" fill="#E1141A" style="--d:0.50s" /><rect class="ph-sq" x="1204" y="31" width="14" height="14" rx="3" fill="#FF5A5E" style="--d:0.60s" /><rect class="ph-sq" x="1223" y="31" width="14" height="14" rx="3" fill="#FF5A5E" style="--d:0.70s" />
+    <rect class="ph-sq" x="1090" y="31" width="14" height="14" rx="3" fill="#0D3B4C" style="--d:0.00s" /><rect class="ph-sq" x="1109" y="31" width="14" height="14" rx="3" fill="#0D3B4C" style="--d:0.10s" /><rect class="ph-sq" x="1128" y="31" width="14" height="14" rx="3" fill="#0E7490" style="--d:0.20s" /><rect class="ph-sq" x="1147" y="31" width="14" height="14" rx="3" fill="#0E7490" style="--d:0.30s" /><rect class="ph-sq" x="1166" y="31" width="14" height="14" rx="3" fill="#06B6D4" style="--d:0.40s" /><rect class="ph-sq" x="1185" y="31" width="14" height="14" rx="3" fill="#06B6D4" style="--d:0.50s" /><rect class="ph-sq" x="1204" y="31" width="14" height="14" rx="3" fill="#22D3EE" style="--d:0.60s" /><rect class="ph-sq" x="1223" y="31" width="14" height="14" rx="3" fill="#22D3EE" style="--d:0.70s" />
   
 </svg>
