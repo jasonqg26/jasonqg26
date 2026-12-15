@@ -18,7 +18,7 @@ const CYCLE = '12s';
 
 function cardShell({ width, height, palette, fontCss, extraCss, body, textForFont }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
   <style>
     ${fontCss}
     svg {
@@ -58,10 +58,11 @@ function renderSampleBadge(x, y) {
   </g>`;
 }
 
-async function createCard(filename, { width, height, palette, extraCss, body, textUsed }) {
+async function createCard(filename, { width, height, palette, extraCss, body, textUsed }, hashes) {
   const fontCss = await buildEmbeddedFontCss(textUsed);
   const svg = cardShell({ width, height, palette, fontCss, extraCss, body, textForFont: textUsed });
   await writeFile(path.join(cardsDir, filename), svg, 'utf8');
+  if (hashes) hashes.set(filename, shortHash(svg));
 }
 
 function renderHeaderCard(config, avatarDataUri, palette) {
@@ -168,7 +169,7 @@ function renderHeaderCard(config, avatarDataUri, palette) {
       </clipPath>
     </defs>
     <g class="avatar-wrap">
-      <image href="${avatarDataUri}" x="40" y="30" width="360" height="360" preserveAspectRatio="xMidYMid meet" clip-path="url(#avatar-clip)" />
+      <image href="${avatarDataUri}" xlink:href="${avatarDataUri}" x="40" y="30" width="360" height="360" preserveAspectRatio="xMidYMid meet" clip-path="url(#avatar-clip)" />
       <rect x="40" y="30" width="360" height="360" rx="14" fill="none" stroke="${palette.border}" stroke-width="1.5" />
     </g>
     <g>${nameRects.join('')}</g>
@@ -807,15 +808,19 @@ function renderFooterCard(palette) {
   return { width, height, extraCss, body, textUsed };
 }
 
-function buildPicture(name, alt, widthAttr) {
+function buildPicture(name, alt, widthAttr, hashes) {
+  const darkV = hashes?.get(`${name}-dark.svg`);
+  const lightV = hashes?.get(`${name}-light.svg`);
+  const darkSrc = `./profile/cards/${name}-dark.svg${darkV ? `?v=${darkV}` : ''}`;
+  const lightSrc = `./profile/cards/${name}-light.svg${lightV ? `?v=${lightV}` : ''}`;
   return `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg">
-  <img src="./profile/cards/${name}-light.svg" width="${widthAttr}" alt="${esc(alt)}">
+  <source media="(prefers-color-scheme: dark)" srcset="${darkSrc}">
+  <source media="(prefers-color-scheme: light)" srcset="${lightSrc}">
+  <img src="${lightSrc}" width="${widthAttr}" alt="${esc(alt)}">
 </picture>`;
 }
 
-function buildReadme(config) {
+function buildReadme(config, hashes) {
   const projects = (config.projects || []).slice(0, 4);
   const links = (config.links || []).slice(0, 4);
 
@@ -823,7 +828,7 @@ function buildReadme(config) {
     .slice(0, 2)
     .map(
       (p, i) =>
-        `<a href="${esc(p.url)}">${buildPicture(`project-${i + 1}`, `${p.name} — ${p.description}`, '49%')}</a>`
+        `<a href="${esc(p.url)}">${buildPicture(`project-${i + 1}`, `${p.name} — ${p.description}`, '49%', hashes)}</a>`
     )
     .join('\n');
 
@@ -831,40 +836,40 @@ function buildReadme(config) {
     .slice(2, 4)
     .map(
       (p, i) =>
-        `<a href="${esc(p.url)}">${buildPicture(`project-${i + 3}`, `${p.name} — ${p.description}`, '49%')}</a>`
+        `<a href="${esc(p.url)}">${buildPicture(`project-${i + 3}`, `${p.name} — ${p.description}`, '49%', hashes)}</a>`
     )
     .join('\n');
 
   const linksRow = links
     .map(
       (l, i) =>
-        `<a href="${esc(l.url)}">${buildPicture(`link-${i + 1}`, `${l.label}: ${l.handle}`, '23%')}</a>`
+        `<a href="${esc(l.url)}">${buildPicture(`link-${i + 1}`, `${l.label}: ${l.handle}`, '23%', hashes)}</a>`
     )
     .join('\n');
 
   return `<p align="center">
-${buildPicture('header', `${config.shortName} — ${config.role}`, '100%')}
+${buildPicture('header', `${config.shortName} — ${config.role}`, '100%', hashes)}
 </p>
 
 <p align="center">
-${buildPicture('about', `Git log timeline for ${config.username}`, '100%')}
+${buildPicture('about', `Git log timeline for ${config.username}`, '100%', hashes)}
 </p>
 
 <p align="center">
-${buildPicture('stack', `Tech stack of ${config.username}`, '100%')}
+${buildPicture('stack', `Tech stack of ${config.username}`, '100%', hashes)}
 </p>
 
 <p align="center">
-${buildPicture('stats', `GitHub stats for ${config.username}`, '49%')}
-${buildPicture('languages', `Language breakdown for ${config.username}`, '49%')}
+${buildPicture('stats', `GitHub stats for ${config.username}`, '49%', hashes)}
+${buildPicture('languages', `Language breakdown for ${config.username}`, '49%', hashes)}
 </p>
 
 <p align="center">
-${buildPicture('streak', `Contribution streak calendar for ${config.username}`, '100%')}
+${buildPicture('streak', `Contribution streak calendar for ${config.username}`, '100%', hashes)}
 </p>
 
 <p align="center">
-${buildPicture('projects-header', 'Featured projects', '100%')}
+${buildPicture('projects-header', 'Featured projects', '100%', hashes)}
 </p>
 
 <p align="center">
@@ -880,7 +885,7 @@ ${linksRow}
 </p>
 
 <p align="center">
-${buildPicture('footer', 'git push origin main — Everything up-to-date', '100%')}
+${buildPicture('footer', 'git push origin main — Everything up-to-date', '100%', hashes)}
 </p>
 `;
 }
@@ -900,6 +905,7 @@ async function main() {
   const avatarDataUri = await buildEmbeddedAvatarDataUri(avatarPath, 360);
 
   await mkdir(cardsDir, { recursive: true });
+  const hashes = new Map();
 
   for (const mode of ['light', 'dark']) {
     const palette = config.palette[mode];
@@ -907,54 +913,54 @@ async function main() {
     await createCard(`header-${mode}.svg`, {
       palette,
       ...renderHeaderCard(config, avatarDataUri, palette)
-    });
+    }, hashes);
     await createCard(`about-${mode}.svg`, {
       palette,
       ...renderAboutCard(config, palette)
-    });
+    }, hashes);
     await createCard(`stack-${mode}.svg`, {
       palette,
       ...renderStackCard(config, palette)
-    });
+    }, hashes);
     await createCard(`stats-${mode}.svg`, {
       palette,
       ...renderStatsCard(data, palette)
-    });
+    }, hashes);
     await createCard(`languages-${mode}.svg`, {
       palette,
       ...renderLanguagesCard(data, palette)
-    });
+    }, hashes);
     await createCard(`streak-${mode}.svg`, {
       palette,
       ...renderStreakCard(data, palette)
-    });
+    }, hashes);
     await createCard(`projects-header-${mode}.svg`, {
       palette,
       ...renderProjectsHeaderCard(palette)
-    });
+    }, hashes);
 
     for (let i = 0; i < Math.min(4, config.projects.length); i += 1) {
       await createCard(`project-${i + 1}-${mode}.svg`, {
         palette,
         ...renderProjectCard(config.projects[i], i, palette)
-      });
+      }, hashes);
     }
 
     for (let i = 0; i < Math.min(4, config.links.length); i += 1) {
       await createCard(`link-${i + 1}-${mode}.svg`, {
         palette,
         ...renderLinkCard(config.links[i], i, palette)
-      });
+      }, hashes);
     }
 
     await createCard(`footer-${mode}.svg`, {
       palette,
       ...renderFooterCard(palette)
-    });
+    }, hashes);
   }
 
-  await writeFile(path.join(rootDir, 'README.md'), buildReadme(config), 'utf8');
-  console.log('Rendered 30 SVG cards into profile/cards/ and updated README.md');
+  await writeFile(path.join(rootDir, 'README.md'), buildReadme(config, hashes), 'utf8');
+  console.log('Rendered 32 SVG cards into profile/cards/ and updated README.md');
 }
 
 main().catch((err) => {
