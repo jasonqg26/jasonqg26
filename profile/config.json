@@ -1,0 +1,121 @@
+{
+  "username": "jasonqg26",
+  "shortName": "JASON",
+  "role": "Applied AI & Backend · Document & Obsidian tools at NuxTek",
+  "location": "Costa Rica",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "Building applied AI tools for searching & organizing docs",
+      "date": "today"
+    },
+    {
+      "message": "Exploring LLM workflows, embeddings & Obsidian plugins",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped Kanux & NuxPrism Midnight to Obsidian catalog",
+      "date": "last month"
+    },
+    {
+      "message": "Started Informatics at UCR & launched NuxTek",
+      "date": "2021"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "Astro", "slug": "astro" },
+    { "name": "React", "slug": "react" },
+    { "name": "Tailwind CSS", "slug": "tailwindcss" },
+    { "name": "CSS", "slug": "css" },
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "Java", "slug": "openjdk" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Git", "slug": "git" },
+    { "name": "GitHub", "slug": "github" },
+    { "name": "Obsidian", "slug": "obsidian" },
+    { "name": "Linux", "slug": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "Kanux",
+      "url": "https://github.com/jasonqg26/Kanux",
+      "description": "Kanban and table views for Obsidian backed by Markdown notes.",
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "tags": ["obsidian", "kanban", "plugin"]
+    },
+    {
+      "name": "Nux-Exporter",
+      "url": "https://github.com/jasonqg26/Nux-Exporter",
+      "description": "Exports Obsidian vaults into structured Markdown for AI tools.",
+      "language": "TypeScript",
+      "languageColor": "#3178c6",
+      "tags": ["obsidian", "ai", "markdown"]
+    },
+    {
+      "name": "NuxPrism-Midnight",
+      "url": "https://github.com/jasonqg26/NuxPrism-Midnight",
+      "description": "Spectral dark & light theme in the Obsidian community catalog.",
+      "language": "CSS",
+      "languageColor": "#663399",
+      "tags": ["obsidian", "theme", "ui"]
+    },
+    {
+      "name": "Bootstrap-Studio-to-Astro",
+      "url": "https://github.com/jasonqg26/Bootstrap-Studio-to-Astro",
+      "description": "Scripts to integrate Bootstrap Studio exports into Astro.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["astro", "python", "cli"]
+    }
+  ],
+  "links": [
+    {
+      "label": "NuxTek",
+      "handle": "nuxtek.com",
+      "url": "https://nuxtek.com",
+      "slug": "globe"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@jasonqg26",
+      "url": "https://github.com/jasonqg26",
+      "slug": "github"
+    },
+    {
+      "label": "X",
+      "handle": "@jason_qg26",
+      "url": "https://x.com/jason_qg26",
+      "slug": "x"
+    },
+    {
+      "label": "Email",
+      "handle": "contact@nuxtek.com",
+      "url": "mailto:contact@nuxtek.com",
+      "slug": "mail"
+    }
+  ],
+  "palette": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#F1E2DD", "#FADAD4", "#F7C6BF", "#F08A80", "#E1141A", "#B80F15", "#9A0B10", "#5C0508"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#24100F", "#3D0A0D", "#5A0D12", "#821016", "#B31218", "#E1141A", "#FF5A5E", "#FF9A9C"]
+    }
+  }
+}
