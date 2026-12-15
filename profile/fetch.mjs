@@ -29,11 +29,12 @@ query($login: String!) {
           contributionDays {
             date
             contributionCount
+            contributionLevel
           }
         }
       }
     }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       totalCount
       nodes {
         stargazerCount
@@ -51,6 +52,14 @@ query($login: String!) {
   }
 }
 `;
+
+const LEVEL_MAP = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4
+};
 
 function computeStreaks(days) {
   let longestCount = 0;
@@ -187,7 +196,8 @@ async function main() {
       weeks: weeks.map((w) =>
         (w.contributionDays || []).map((d) => ({
           date: d.date,
-          count: d.contributionCount
+          count: d.contributionCount,
+          level: LEVEL_MAP[d.contributionLevel] ?? undefined
         }))
       ),
       currentStreak,

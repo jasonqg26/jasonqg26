@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildPortraitGrid } from './lib/avatar.mjs';
+import { buildEmbeddedAvatarDataUri } from './lib/avatar.mjs';
 import { buildEmbeddedFontCss } from './lib/font.mjs';
 import { getIconPath } from './lib/icons.mjs';
 import { renderPixelNameMask } from './lib/pixelFont.mjs';
@@ -64,38 +64,9 @@ async function createCard(filename, { width, height, palette, extraCss, body, te
   await writeFile(path.join(cardsDir, filename), svg, 'utf8');
 }
 
-function renderHeaderCard(config, portraitGrid, mode, palette) {
+function renderHeaderCard(config, avatarDataUri, palette) {
   const width = 1280;
   const height = 420;
-  const isDark = mode === 'dark';
-
-  // Left: 40x40 portrait
-  const pSize = 40;
-  const cell = 8;
-  const gap = 1;
-  const pitch = cell + gap;
-  const pOffsetX = 40;
-  const pOffsetY = 30;
-
-  const portraitRects = [];
-  for (let y = 0; y < pSize; y += 1) {
-    for (let x = 0; x < pSize; x += 1) {
-      const rawLevel = portraitGrid[y][x];
-      let fill;
-      if (rawLevel === 0) {
-        fill = palette.portrait[0];
-      } else {
-        const mapped = isDark ? 8 - rawLevel : rawLevel;
-        fill = palette.portrait[Math.max(1, Math.min(7, mapped))];
-      }
-      const delay = (((x + y) / (pSize * 2)) * 2.2).toFixed(2);
-      const px = pOffsetX + x * pitch;
-      const py = pOffsetY + y * pitch;
-      portraitRects.push(
-        `<rect class="p-sq" x="${px}" y="${py}" width="${cell}" height="${cell}" rx="2" fill="${fill}" style="--d:${delay}s" />`
-      );
-    }
-  }
 
   // Right: 5x7 pixel name on contribution grid
   const cols = 41;
@@ -163,12 +134,16 @@ function renderHeaderCard(config, portraitGrid, mode, palette) {
       20%, 88% { opacity: 1; transform: translateY(0); }
       95%, 100% { opacity: 0; transform: translateY(6px); }
     }
+    @keyframes avatarFade {
+      0% { opacity: 0; transform: scale(0.96); }
+      14%, 88% { opacity: 1; transform: scale(1); }
+      95%, 100% { opacity: 0; transform: scale(0.96); }
+    }
     @media (prefers-reduced-motion: no-preference) {
-      .p-sq {
+      .avatar-wrap {
         transform-box: fill-box;
         transform-origin: center;
-        animation: popIn ${CYCLE} ease-out infinite;
-        animation-delay: var(--d);
+        animation: avatarFade ${CYCLE} ease-out infinite;
       }
       .n-on {
         transform-box: fill-box;
@@ -187,7 +162,15 @@ function renderHeaderCard(config, portraitGrid, mode, palette) {
   `;
 
   const body = `
-    <g>${portraitRects.join('')}</g>
+    <defs>
+      <clipPath id="avatar-clip">
+        <rect x="40" y="30" width="360" height="360" rx="14" />
+      </clipPath>
+    </defs>
+    <g class="avatar-wrap">
+      <image href="${avatarDataUri}" x="40" y="30" width="360" height="360" preserveAspectRatio="xMidYMid meet" clip-path="url(#avatar-clip)" />
+      <rect x="40" y="30" width="360" height="360" rx="14" fill="none" stroke="${palette.border}" stroke-width="1.5" />
+    </g>
     <g>${nameRects.join('')}</g>
     ${roleSvg}
     <text class="txt-sec loc-txt" x="450" y="${292 + roleLines.length * 30 + 14}">${esc(handleText)}</text>
@@ -536,7 +519,9 @@ function renderStreakCard(data, palette) {
       const isLongest = longestSet.has(day.date);
 
       let level = 0;
-      if (day.count >= 8) level = 4;
+      if (typeof day.level === 'number') {
+        level = Math.max(0, Math.min(4, day.level));
+      } else if (day.count >= 8) level = 4;
       else if (day.count >= 5) level = 3;
       else if (day.count >= 2) level = 2;
       else if (day.count >= 1) level = 1;
@@ -912,7 +897,7 @@ async function main() {
   }
 
   const avatarPath = path.resolve(rootDir, config.avatar || 'profile/avatar.jpg');
-  const portraitGrid = await buildPortraitGrid(avatarPath, 40);
+  const avatarDataUri = await buildEmbeddedAvatarDataUri(avatarPath, 360);
 
   await mkdir(cardsDir, { recursive: true });
 
@@ -921,7 +906,7 @@ async function main() {
 
     await createCard(`header-${mode}.svg`, {
       palette,
-      ...renderHeaderCard(config, portraitGrid, mode, palette)
+      ...renderHeaderCard(config, avatarDataUri, palette)
     });
     await createCard(`about-${mode}.svg`, {
       palette,
