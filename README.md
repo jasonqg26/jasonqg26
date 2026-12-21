@@ -37,9 +37,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg?v=2f6066b">
-  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg?v=4832304">
-  <img src="./profile/cards/streak-light.svg?v=4832304" width="100%" alt="Contribution streak calendar for jasonqg26">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg?v=e70d179">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg?v=e2206fd">
+  <img src="./profile/cards/streak-light.svg?v=e2206fd" width="100%" alt="Contribution streak calendar for jasonqg26">
 </picture>
 </p>
 
