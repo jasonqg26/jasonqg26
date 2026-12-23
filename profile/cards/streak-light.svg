@@ -430,7 +430,8 @@
 <rect class="cal-sq" x="790" y="172" width="12" height="12" rx="2.5" fill="#E2E8F0" style="--d:0.96s" />
 <rect class="cal-sq" x="805" y="82" width="12" height="12" rx="2.5" fill="#E2E8F0" style="--d:0.98s" />
 <rect class="cal-sq" x="805" y="97" width="12" height="12" rx="2.5" fill="#E2E8F0" style="--d:0.98s" />
-<rect class="cal-sq" x="805" y="112" width="12" height="12" rx="2.5" fill="#E2E8F0" style="--d:0.98s" /></g>
+<rect class="cal-sq" x="805" y="112" width="12" height="12" rx="2.5" fill="#E2E8F0" style="--d:0.98s" />
+<rect class="cal-sq" x="805" y="127" width="12" height="12" rx="2.5" fill="#E2E8F0" style="--d:0.98s" /></g>
     <g transform="translate(868, 86)">
       <text class="k-lbl" x="0" y="0">Total</text>
       <text class="k-val" x="0" y="30">75</text>
